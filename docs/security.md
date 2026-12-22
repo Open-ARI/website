@@ -1,11 +1,15 @@
 # Cryptography and security
 
-Apple reference image verification is not implemented. The `openari-crypto`
-crate verifies composite ML-DSA-87 + RSA-3072-PSS-SHA512 signatures as defined
-in IETF draft-ietf-lamps-pq-composite-sigs-13 and passes the IETF test vector.
-It uses the RustCrypto `ml-dsa` and `rsa` crates and performs public-key
-operations only. It is not connected to verification, because the bytes Apple
-signs and its trust anchors are unpublished. The same crate verifies RFC 3161
+Reference Image signatures use composite ML-DSA-87 + RSA-3072-PSS-SHA512 from
+IETF draft-ietf-lamps-pq-composite-sigs-13. The `openari-crypto` crate
+implements it with the RustCrypto `ml-dsa` and `rsa` crates, passes the IETF
+test vector, verifies a real Apple signature and certificate chain, and
+performs public-key operations only.
+
+The built-in trust anchor is the Apple Prove ML-DSA RSA Root CA G1 (SHA-256
+`8d7224ae…8a5b`). Apple has not published it; it was recovered from the iOS
+27.1 trust bundle by PPS Lab. Its fingerprint is pinned, its self-signature is
+checked, and it can be replaced. The same crate verifies RFC 3161
 timestamp tokens signed with ECDSA P-256 against a certificate the caller
 supplies, which matches how Apple describes its capture-time evidence.
 Certificate path validation is not implemented. No external audit has occurred.

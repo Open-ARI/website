@@ -14,8 +14,11 @@ It cannot issue Apple capture attestations or reproduce Apple's private services
    which checks the certificate chains, renders and compresses a JPEG, and
    hashes it. Apple's signing service signs that hash with a composite
    ML-DSA-87 and RSA-3072 signature, which is embedded in the JPEG.
-3. **Viewing.** Apple devices verify the signature and check the photo's GUID
-   against a revocation list stored on the device.
+3. **Packaging.** The phone embeds that signed reference JPEG inside the photo
+   file, split across APP3 segments in a JPEG export or as a separate item in
+   a HEIC. The photo you see is not itself signed.
+4. **Viewing.** Apple devices verify the signature and check revocation with
+   Apple before showing the reference image.
 
 The developed reference image carries Apple's signature, not a device or
 photographer credential. An undeveloped negative carries device-specific
@@ -23,13 +26,15 @@ certificates and may include the serial number.
 
 ## OpenARI's role
 
-The planned verifier selects a confirmed format profile, extracts the exact
-signed bytes, validates the complete cryptographic evidence, and evaluates trust
-and revocation under an explicit policy. It records which evidence and policy
-produced the result. Unsupported versions remain unsupported.
+OpenARI extracts the embedded reference JPEG, recomputes Apple's SHA-512 hash
+tree over it, verifies the composite signature, and checks the certificate
+chain to the Apple Prove root, all offline. It reports each check separately
+and names the policy used. It cannot check revocation, and it rejects or
+declines anything outside the supported format version rather than guessing.
 
 A valid reference image does not authenticate an edited preview or establish
 that a photographed scene is truthful. Applications must identify what was verified.
 
-Read [Apple's announcement](https://security.apple.com/blog/apple-reference-image)
+Read [Apple's announcement](https://security.apple.com/blog/apple-reference-image),
+[PPS Lab's format write-up](https://pps-lab.com/blog/verifying-apple-reference-image/),
 and the [OpenARI architecture](https://github.com/open-ari/open-ari-core/blob/main/docs/architecture.md).
