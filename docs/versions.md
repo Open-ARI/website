@@ -3,8 +3,10 @@
 Apple format revisions, OpenARI package releases, C ABI, report schemas, policies,
 trust-data generations, and cryptographic profiles have separate versions. The
 structure report (schema 1) is versioned separately from the verification
-report (schema 1). The composite signature primitive follows IETF draft
-revision 13; a later draft or RFC would be a new profile. The project does not assign
+report (schema 2). The composite signature primitive follows IETF draft
+revision 13; a later draft or RFC would be a new profile. The supported Apple
+format is version 1.3 in JPEG exports (`apple-ari/jpeg-app3/spec-1.3`); other
+versions are reported, not verified. The project does not assign
 Apple version numbers before the format defines them.
 
 Future confirmed revisions can coexist in the engine. Detection selects an exact
