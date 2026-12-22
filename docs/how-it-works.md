@@ -16,7 +16,9 @@ It cannot issue Apple capture attestations or reproduce Apple's private services
    ML-DSA-87 and RSA-3072 signature, which is embedded in the JPEG.
 3. **Packaging.** The phone embeds that signed reference JPEG inside the photo
    file, split across APP3 segments in a JPEG export or as a separate item in
-   a HEIC. The photo you see is not itself signed.
+   a HEIC. The photo you see is not itself signed. Apple also sets a flag in
+   the photo's metadata; when the flag is present but the reference image is
+   gone, OpenARI reports that it was stripped.
 4. **Viewing.** Apple devices verify the signature and check revocation with
    Apple before showing the reference image.
 

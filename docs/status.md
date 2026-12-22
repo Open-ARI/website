@@ -5,8 +5,10 @@ Last reviewed: 2026-12-22.
 | Capability | Available |
 | --- | --- |
 | Offline verification of Reference Image JPEG exports (format 1.3) | Yes. Observed profile, cross-checked on a real iPhone 18 Pro file |
+| Offline verification of Reference Image HEIC files (format 1.3) | Yes, unconfirmed: tested on synthetic files only; reports say `confirmed_on_real_files: false` |
+| Detecting stripped Reference Images | Yes. Reason `reference_image_missing` when Apple's metadata shows one was removed |
 | Revocation checking | No. Apple's revocation data is not available offline |
-| HEIC Reference Images | Not yet; reported as `container_not_supported` |
+| Published conformance vectors | Yes, [ten synthetic files](https://github.com/open-ari/open-ari-core/tree/main/tests/vectors/reference-image) with expected results |
 | Undeveloped DNG negatives | No |
 | JPEG, TIFF/DNG, and ISOBMFF/HEIC structure listing | Yes; bounded and fuzzed |
 | RFC 3161 timestamp token check (ECDSA P-256) | Library primitive, against a caller-supplied certificate |
@@ -33,6 +35,10 @@ It does not mean:
   The strict policy, `openari.strict/1`, refuses to verify for this reason.
 - that the scene is real or who took it.
 
+A photo that once had a Reference Image but lost it, for example after a
+messaging app re-encoded it, is reported as `reference_image_missing`. That
+is common and is not evidence of forgery; ask for the original file.
+
 ## Where the format comes from
 
 Apple has [described the design](https://security.apple.com/blog/apple-reference-image/)
@@ -49,6 +55,11 @@ For a one-off check in a browser, PPS Lab's
 [web verifier](https://vari.pps-lab.com) works well. OpenARI is a Rust engine
 with a C interface, for services and pipelines that verify uploads in other
 languages and need bounded parsing and per-check reports.
+
+HEIC handling follows PPS Lab's description and has not yet been checked on
+a real Apple HEIC. A mistake there can only make a genuine file fail to
+verify, never make a forged one pass, because the signature covers the exact
+bytes of the extracted reference image.
 
 Because the format is reverse-engineered, a new iOS release could change it.
 Unknown versions are reported as `unsupported_evidence`, never as verified.
