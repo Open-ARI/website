@@ -1,25 +1,30 @@
 # Roadmap
 
-1. Establish the workspace, policies, CI, website, and experimental interfaces.
-2. Obtain authoritative profiles and redistributable conformance samples.
-3. Implement bounded inspection and exact format dispatch.
-4. Implement offline verification with explicit trust and revocation evidence.
-5. Stabilize SDKs and publish tested upload integration examples.
-6. Add authenticated updates, measured acceleration, and production release review.
-7. Consider a local sidecar and separately specified operator-signed receipts.
+Last updated: 2026-12-30.
 
-As of 2026-12-22, step 1 is complete. Steps 2 to 4 are done for JPEG exports
-using an observed profile cross-checked on a real file; revocation evidence is
-unavailable. Next: redistributable samples, HEIC support, differential tests
-against PPS Lab's verifier, and an independent security review.
+## Done
 
-Dates depend on evidence and review. See the [detailed milestones and acceptance
-criteria](https://github.com/open-ari/open-ari-core/blob/main/docs/roadmap.md).
+- Offline verification of JPEG exports in format 1.3, checked on a real
+  iPhone 18 Pro photo
+- HEIC support, tested on synthetic files
+- Detection of photos whose Reference Image was removed
+- Published test files, compared with PPS Lab's independent verifier on every
+  change
 
-## Independent capture research
+## Next
 
-[OpenARI Capture](capture.md) has its own
-[milestones and issues](https://github.com/open-ari/open-ari-capture/milestones)
-covering profile design, a software-asserted Pi experiment, manufacturer hardware,
-optional CLI/SDK integration, and release review. It does not generate Apple ARI
-attestations and is not a dependency of the Apple verification roadmap.
+- Confirm HEIC support on a real Apple file
+- Collect real sample photos that can be shared publicly
+- Get an independent security review
+
+## Later
+
+- Revocation checks, once Apple's data is available in a usable form
+- A stable C interface, then packages for Python and Go, followed by .NET and Java
+- Tested examples for upload services
+- Packaged releases
+
+Dates depend on evidence and review. The
+[detailed milestones](https://github.com/open-ari/open-ari-core/blob/main/docs/roadmap.md)
+are in the core repository. [Camera capture research](capture.md) is a separate
+project with its own plan.

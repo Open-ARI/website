@@ -9,16 +9,19 @@ performs public-key operations only.
 The built-in trust anchor is the Apple Prove ML-DSA RSA Root CA G1 (SHA-256
 `8d7224ae…8a5b`). Apple has not published it; it was recovered from the iOS
 27.1 trust bundle by PPS Lab. Its fingerprint is pinned, its self-signature is
-checked, and it can be replaced. The same crate verifies RFC 3161
-timestamp tokens signed with ECDSA P-256 against a certificate the caller
-supplies, which matches how Apple describes its capture-time evidence.
-Certificate path validation is not implemented. No external audit has occurred.
+checked, and it can be replaced.
 
-Security work includes bounded parsing, exact signed-byte interpretation,
-composite verification, explicit trust anchors, revocation freshness, downgrade
-resistance, fuzzing, and release integrity. CPU acceleration must preserve the
-same results as a portable implementation. GPU offload requires evidence of a
-useful workload and a separate security review.
+The root always comes from the configured trust anchors, never from the photo.
+A file must carry exactly two certificates, a signer and an issuing CA, and the
+issuing CA must be signed by the trusted root's key. This is a fixed chain check
+for Reference Images, not a general certificate path validator.
+
+The crate can also verify RFC 3161 timestamp tokens signed with ECDSA P-256,
+against a certificate the caller supplies. Photo verification does not use this.
+
+Parsers have fixed limits and are fuzzed. No external audit has occurred.
+
+## More detail
 
 - [Threat model](https://github.com/open-ari/open-ari-core/blob/main/docs/threat-model.md)
 - [Verification policy](https://github.com/open-ari/open-ari-core/blob/main/docs/verification-policy.md)

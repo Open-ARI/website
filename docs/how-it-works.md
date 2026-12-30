@@ -1,8 +1,8 @@
 # How it works
 
 Apple describes a capture and development process that produces signed reference
-images. OpenARI's planned role is to inspect and verify the resulting evidence.
-It cannot issue Apple capture attestations or reproduce Apple's private services.
+images. OpenARI checks the result. It cannot create Apple signatures or
+reproduce Apple's private services.
 
 ## Apple's process
 
