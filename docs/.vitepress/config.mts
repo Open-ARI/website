@@ -22,26 +22,31 @@ export default defineConfig({
   lastUpdated: true,
   themeConfig: {
     logo: { src: '/brand/openari-logo-nav.png', alt: '' },
+    search: { provider: 'local' },
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/open-ari/open-ari-core' }
+    ],
     nav: [
+      { text: 'Get started', link: '/cli' },
       { text: 'Status', link: '/status' },
-      { text: 'GitHub', link: 'https://github.com/open-ari/open-ari-core' },
+      { text: 'How it works', link: '/how-it-works' },
       { text: 'Sponsor', link: 'https://github.com/sponsors/shoon' }
     ],
     sidebar: [
-      { text: 'Project', items: [
-        { text: 'Overview', link: '/' },
+      { text: 'Verify photos', items: [
+        { text: 'Get started', link: '/cli' },
+        { text: 'Image uploads', link: '/uploads' },
+        { text: 'Language support', link: '/sdks' }
+      ]},
+      { text: 'Understand results', items: [
         { text: 'Compatibility and status', link: '/status' },
         { text: 'How it works', link: '/how-it-works' },
-        { text: 'Roadmap', link: '/roadmap' },
-        { text: 'Logo and artwork', link: '/brand' }
-      ]},
-      { text: 'Using OpenARI', items: [
-        { text: 'openari CLI', link: '/cli' },
-        { text: 'Language SDKs', link: '/sdks' },
-        { text: 'Capture SDK research', link: '/capture' },
-        { text: 'Image uploads', link: '/uploads' },
         { text: 'Cryptography and security', link: '/security' },
         { text: 'Version support', link: '/versions' }
+      ]},
+      { text: 'Project', items: [
+        { text: 'Roadmap', link: '/roadmap' },
+        { text: 'Capture research', link: '/capture' }
       ]}
     ],
     footer: { message: 'Independent project. Not affiliated with or endorsed by Apple.', copyright: 'Copyright 2026 ncdents, LLC. Apache-2.0.' }

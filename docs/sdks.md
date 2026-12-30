@@ -1,17 +1,14 @@
-# Language SDKs
+# Language support
 
-Rust can use the core scaffold directly. An experimental C ABI is present.
-Python, Go, .NET, and Java bindings are planned; no packages are published.
+| Language | State |
+| --- | --- |
+| Rust | Use the `openari-core` crate from the repository. The API may still change. |
+| C | Experimental interface, ABI version 1 |
+| Python, Go, .NET, Java | Planned |
 
-All bindings will share the native engine, format profiles, policy, and test
-corpus. Packages will declare their compatible ABI and report schemas. A missing
-native library or unsupported schema must produce an explicit error.
+No packages are published yet. Other languages can call the C interface or run
+the [`openari` command](cli.md) and read its JSON report.
 
-See the [binding plan](https://github.com/open-ari/open-ari-core/blob/main/bindings/README.md).
-
-## Independent camera capture
-
-[OpenARI Capture](capture.md) is a separate SDK research repository for creating
-and verifying independent capture evidence. Its initial scaffold has no signing
-or verification implementation. Future capture bindings will be optional and
-will use distinct profiles and trust policy from Apple ARI.
+All bindings will share the same native engine, policies, and test files, so
+they give the same results. See the
+[binding plan](https://github.com/open-ari/open-ari-core/blob/main/bindings/README.md).

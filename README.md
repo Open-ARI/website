@@ -18,10 +18,10 @@
 
 The site is built with VitePress and describes current limits as well as planned work.
 
-The approved logo and editable CorelDRAW source live in `docs/public/brand/`.
-See [logo and artwork](https://openari.org/brand) for downloads and licensing.
+Site images are in `docs/public/brand/`. The master artwork is in `artwork/` and
+is not published on the site.
 
-The build pins VitePress 2.0.0-alpha.20 because the current VitePress 1.x dependency
+The build pins VitePress 2.0.0-alpha.21 because the current VitePress 1.x dependency
 tree has unresolved advisories. This is a prerelease build tool; the lockfile,
 dependency audit, and production build are checked in CI. Reassess the pin when
 a suitable stable release is available.
